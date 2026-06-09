@@ -1,5 +1,6 @@
 from Playlist import Playlist
 
+# Playlist de favoritos: só aceita músicas que já foram curtidas.
 class PlaylistFavoritos(Playlist):
     def adicionar_musica(self, musica):
         if musica in self._musicas:

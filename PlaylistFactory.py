@@ -4,7 +4,7 @@ from PlaylistFavoritos import PlaylistFavoritos
 from PlaylistRadio import PlaylistRadio
 
 class PlaylistFactory:
-    def criar(self, tipo, nome, genero_base=None):
+    def criar(self, tipo, nome, genero_base=None, musicas=None):
         tipo_normalizado = tipo.strip().lower()
 
         if tipo_normalizado == "manual":
@@ -14,6 +14,6 @@ class PlaylistFactory:
         elif tipo_normalizado == "radio":
             if genero_base is None:
                 raise ValueError("PlaylistRadio requer um genero_base.")
-            return PlaylistRadio(nome, genero_base)
+            return PlaylistRadio(nome, genero_base, musicas)
         else:
             raise ValueError(f"Tipo de playlist desconhecido: {tipo}")

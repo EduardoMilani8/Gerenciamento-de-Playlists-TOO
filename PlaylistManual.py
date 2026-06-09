@@ -1,5 +1,6 @@
 from Playlist import Playlist
 
+# Playlist manual: aceita qualquer música selecionada pelo usuário.
 class PlaylistManual(Playlist):
     def adicionar_musica(self, musica):
         if musica not in self._musicas:

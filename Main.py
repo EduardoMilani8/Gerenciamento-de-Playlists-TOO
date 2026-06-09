@@ -92,8 +92,9 @@ def main():
 
             if tipo == "radio":
                 genero_base = input("Gênero base da playlist de rádio: ").strip().lower()
+                musicas_radio = [m for m in musicas if m.genero.lower() == genero_base]
                 try:
-                    playlist = factory.criar(tipo, nome, genero_base)
+                    playlist = factory.criar(tipo, nome, genero_base, musicas_radio)
                 except ValueError as err:
                     print(err)
                     continue
